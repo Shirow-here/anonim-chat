@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SHIROW - Bicara bebas. Tetap anonim.</title>
+<meta name="description" content="SHIROW - Bicara bebas. Tetap anonim. Chat sama orang beneran tanpa nomor HP.">
+<meta name="theme-color" content="#08080a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="hidden"></div>
+<div id="bg-glow"></div>
+<div class="phone">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-block">
+        <span class="brand-small" id="brandSmall">SHIROW</span>
+        <h1 class="brand-big" id="brandBig">Chat</h1>
+      </div>
+      <div class="topbar-icons">
+        <button id="btnNotif" class="icon-circle" title="Notifikasi" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="dot-notif" id="notifDot"></span>
+        </button>
+        <button id="btnPlusTop" class="icon-circle" title="Chat Baru" aria-label="Chat Baru">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search-pill">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#8a8a92" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchChat" placeholder="Cari chat, pesan, pengguna" autocomplete="off">
+    </div>
+  </header>
+
+  <!-- VIEW 1 - CHAT -->
+  <main id="view-chat" class="view active">
+    <div class="filter-row" id="filterRow">
+      <button class="chip active" data-filter="all">Semua</button>
+      <button class="chip" data-filter="unread">Belum Dibaca</button>
+      <button class="chip" data-filter="anonim">Anonim</button>
+      <button class="chip" data-filter="teman">Teman</button>
+    </div>
+    <div id="chatList" class="chat-list"></div>
+    <div id="emptyChat" class="empty-state hidden">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a8a8b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <h2>Belum ada chat</h2>
+      <p>Temukan orang beneran yang lagi online dan mulai ngobrol. Bukan bot.</p>
+      <button id="btnEmptyFind" class="btn-white-big">Cari Orang Online</button>
+    </div>
+    <div class="card-sm" style="margin-top:16px">
+      <b>Cara pakai SHIROW</b>
+      <p class="muted">1. Buka menu Temukan di dock bawah.<br>2. Pilih Mode Cari, pencet Mulai Mencari Orang.<br>3. Tunggu sampai ketemu orang beneran yang juga lagi online.<br>4. Pencet Chat Sekarang, langsung ngobrol.<br>5. Dock bawah bisa di-tap atau di-drag, pil kaca bening-nya akan geser licin.</p>
+    </div>
+  </main>
+
+  <!-- VIEW 2 - TEMUKAN -->
+  <main id="view-discover" class="view">
+    <h2 class="page-title-big">Temukan</h2>
+    <div class="card-discover">
+      <div class="discover-status">
+        <span class="dot-green"></span>
+        <b id="discoverStatusText">Siap</b>
+        <span id="onlineCount" class="muted" style="margin-left:auto">0 online</span>
+      </div>
+      <p class="discover-desc">Bukan bot. Ini orang beneran yang lagi buka SHIROW juga di HP lain. Pilih mode, pencet Cari, tunggu dicocokin sama server.</p>
+      <label>Mode Cari - Biar Cepet Ketemu Walau Yang Main Dikit</label>
+      <div class="interest-grid" id="modeGrid">
+        <button class="interest-btn active" data-mode="cepat">
+          <span class="mode-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          <span>Cepat</span>
+        </button>
+        <button class="interest-btn" data-mode="santai">
+          <span class="mode-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>
+          <span>Santai</span>
+        </button>
+        <button class="interest-btn" data-mode="curhat">
+          <span class="mode-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <span>Curhat</span>
+        </button>
+      </div>
+      <div class="mode-info" id="modeInfo">Mode Cepat: Cocokin sama siapa aja yang lagi online, paling cepet ketemu. Cocok buat yang mainnya masih dikit.</div>
+      <button id="btnStartFind" class="btn-white-big">Mulai Mencari Orang</button>
+      <button id="btnStopFind" class="btn-ghost hidden" style="width:100%;margin-top:8px">Batalkan Pencarian</button>
+      <div id="waitingBox" class="waiting-box hidden">
+        <div class="waiting-spinner"></div>
+        <b>Mencari orang...</b>
+        <p class="muted" id="waitingText">Menunggu orang lain pencet Cari juga. Tetap di halaman ini ya, jangan keluar.</p>
+        <p class="muted">Antri: <span id="queueCount">1</span> orang | Waktu: <span id="waitingTimer">00:00</span></p>
+        <p class="muted">Tips: Buka SHIROW di 2 HP atau ajak teman buka link ini bareng, langsung ketemu.</p>
+      </div>
+      <div id="findResult" class="find-result hidden">
+        <div class="find-avatar" id="findAvatar">A</div>
+        <b id="findName">Anonim-0000</b>
+        <p id="findInterest" class="muted">Orang beneran - baru aja ketemu</p>
+        <p class="muted" id="findModeText">Mode: Cepat</p>
+        <div class="find-actions">
+          <button id="btnFindSkip" class="btn-ghost">Lewati / Cari Lagi</button>
+          <button id="btnFindChat" class="btn-white-big" style="margin:0">Chat Sekarang</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-label">Orang Yang Lagi Online Sekarang</div>
+    <div id="onlineList" class="online-list"></div>
+    <div class="card-sm">
+      <b>Kenapa harus 2 orang online?</b>
+      <p class="muted">Karena ini chat orang beneran, bukan bot. Kalau kamu sendirian yang online, server akan taruh kamu di Ruang Tunggu sampai ada orang lain yang pencet Cari juga. Begitu ada 2 orang, langsung dicocokin.</p>
+    </div>
+  </main>
+
+  <!-- VIEW 3 - KONTAK -->
+  <main id="view-contacts" class="view">
+    <h2 class="page-title-big">Kontak</h2>
+    <div class="card-sm">
+      <b>Tambah Kontak Anonim</b>
+      <p class="muted">Masukin username anonim teman kamu, tanpa nomor HP, tanpa email.</p>
+      <label>Username Anonim</label>
+      <input id="contactName" placeholder="Username anonim, contoh: Anonim-1234" autocomplete="off">
+      <button id="btnAddContact" class="btn-white-big" style="margin-top:10px">Tambah Kontak</button>
+    </div>
+    <div class="section-label">Daftar Kontak</div>
+    <div id="contactList" class="chat-list"></div>
+    <div id="emptyContact" class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#a8a8b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M15 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h2>Belum ada kontak</h2>
+      <p>Tambah teman anonim kamu di atas, lalu pencet namanya buat chat.</p>
+    </div>
+  </main>
+
+  <!-- VIEW 4 - PROFIL -->
+  <main id="view-profile" class="view">
+    <div class="profile-video-wrap">
+      <video id="profileVideo" autoplay muted loop playsinline preload="metadata" src="bg.mp4"></video>
+      <div class="profile-video-overlay"></div>
+      <div class="profile-hero">
+        <div class="profile-photo-wrap">
+          <img id="profilePhoto" class="profile-photo hidden" src="" alt="Foto Profil">
+          <div class="avatar huge" id="meAvatar">A</div>
+          <button id="btnEditPhoto" class="btn-edit-photo" title="Edit Foto Profil">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            <span>Edit</span>
+          </button>
+          <input type="file" id="inputPhoto" accept="image/*" class="hidden">
+        </div>
+        <h2 id="meName">Anonim Guest</h2>
+        <p id="meRole" class="muted">guest - belum login</p>
+        <p id="profileId" class="muted">ID: guest</p>
+        <p id="profileBioText" class="muted">Bio belum diisi</p>
+        <div class="profile-video-controls">
+          <button id="btnToggleVideo" class="btn-ghost" style="padding:8px 14px;font-size:12px">Pause Video</button>
+        </div>
+      </div>
+    </div>
+    <h2 class="page-title-big" style="margin-top:16px">Profil</h2>
+    <div class="card-sm">
+      <b>Edit Profil</b>
+      <label>Foto Profil</label>
+      <p class="muted" style="margin-bottom:10px">Pencet foto di atas atau tombol di bawah buat ganti foto dari HP kamu. Foto langsung keganti dan kesimpen.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button id="btnEditPhoto2" class="btn-white-big" style="padding:12px">Ganti Foto</button>
+        <button id="btnRemovePhoto" class="btn-ghost">Hapus Foto</button>
+      </div>
+      <label>Bio</label>
+      <input id="profileBio" placeholder="Tulis bio kamu...">
+      <label>Username tampil</label>
+      <input id="profileDisplayName" placeholder="Username tampil">
+      <button id="btnSaveProfile" class="btn-white-big" style="margin-top:10px">Simpan Profil</button>
+      <button id="btnAdmin" class="btn-ghost hidden" style="width:100%;margin-top:10px">Buka Admin Panel - shirow_on</button>
+      <button id="btnLogout" class="btn-ghost hidden" style="width:100%;margin-top:8px">Logout - Kembali jadi Anonim</button>
+    </div>
+    <div class="card-sm">
+      <b id="loginBoxTitle">Mau jadi tetap?</b>
+      <p class="muted">Login biar akun kamu itu-itu aja, tidak ganti-ganti jadi guest. Daftar cuma 10 detik, tanpa nomor HP.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <button id="btnGoLogin" class="btn-white-big">Login</button>
+        <button id="btnGoRegister" class="btn-ghost">Daftar</button>
+      </div>
+      <p class="muted" style="text-align:center;margin-top:10px">Pencet salah satu, nanti masuk ke halaman Login atau Daftar sendiri.</p>
+    </div>
+    <div class="profile-stats">
+      <div class="stat"><b id="statChats">0</b><span>Chat</span></div>
+      <div class="stat"><b id="statContacts">0</b><span>Kontak</span></div>
+      <div class="stat"><b id="statOnline">0</b><span>Online</span></div>
+    </div>
+    <div class="card-sm">
+      <b>Video Profil</b>
+      <p class="muted">Video ini pakai file <b>bg.mp4</b> yang sudah kamu siapin. Pastikan file <b>bg.mp4</b> ada di folder yang sama dengan index.html, di samping style.css dan app.js. Kalau belum ada, video akan hitam, tapi profil tetap jalan.</p>
+    </div>
+  </main>
+
+  <!-- VIEW 5 - AUTH -->
+  <main id="view-auth" class="view">
+    <button id="btnBackAuth" class="btn-ghost" style="padding:9px 14px;margin-bottom:14px">Kembali</button>
+    <h2 class="page-title-big" id="authTitle">Login</h2>
+    <p class="muted" id="authDesc">Masuk ke akun SHIROW kamu.</p>
+    <div id="formLogin" class="card-sm">
+      <b>Form Login</b>
+      <label>Username</label>
+      <input id="loginUser" placeholder="Username" autocomplete="username">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="btnLogin" class="btn-white-big" style="margin-top:12px">Login</button>
+      <p class="muted" style="text-align:center;margin-top:12px">Belum punya akun? <button id="btnSwitchToRegister" class="link-inline">Daftar disini</button></p>
+      <p class="muted" style="text-align:center">Admin demo: shirow_on / shirow123</p>
+    </div>
+    <div id="formRegister" class="card-sm hidden">
+      <b>Form Daftar</b>
+      <label>Username Baru</label>
+      <input id="regUser" placeholder="Username baru, min 3 huruf" autocomplete="username">
+      <label>Password Baru</label>
+      <input id="regPass" type="password" placeholder="Password baru, min 4 karakter" autocomplete="new-password">
+      <label>Ulangi Password</label>
+      <input id="regConfirm" type="password" placeholder="Ulangi password" autocomplete="new-password">
+      <button id="btnRegister" class="btn-white-big" style="margin-top:12px">Daftar Akun</button>
+      <p class="muted" style="text-align:center;margin-top:12px">Udah punya akun? <button id="btnSwitchToLogin" class="link-inline">Login disini</button></p>
+    </div>
+  </main>
+
+  <!-- VIEW 6 - SETTING -->
+  <main id="view-settings" class="view">
+    <h2 class="page-title-big">Setting</h2>
+    <div class="card-sm">
+      <b>Tampilan</b>
+      <div class="setting-row"><span>Tema</span><select id="themeSelect"><option value="dark">Hitam</option><option value="light">Putih</option></select></div>
+      <div class="setting-row"><span>Ukuran teks</span><select id="fontSizeSelect"><option value="normal">Normal</option><option value="big">Besar</option><option value="small">Kecil</option></select></div>
+    </div>
+    <div class="card-sm">
+      <b>Privasi</b>
+      <div class="setting-row"><span>Sembunyikan status online</span><button class="toggle" data-toggle="hideOnline">OFF</button></div>
+      <div class="setting-row"><span>Notifikasi chat</span><button class="toggle active" data-toggle="notif">ON</button></div>
+      <div class="setting-row"><span>Suara kirim pesan</span><button class="toggle" data-toggle="sound">OFF</button></div>
+    </div>
+    <div class="card-sm">
+      <b>Data</b>
+      <button id="btnClearChats" class="btn-ghost danger-text" style="width:100%">Hapus Semua Chat</button>
+      <button id="btnClearContacts" class="btn-ghost danger-text" style="width:100%;margin-top:8px">Hapus Semua Kontak</button>
+    </div>
+    <div class="card-sm">
+      <b>Tentang</b>
+      <p class="muted">SHIROW v9.0 - Bicara bebas. Tetap anonim.<br>Admin: shirow_on<br>Chat sama orang beneran, bukan bot. Semua ikon pakai SVG. Emoji cuma buat pesan. Dock 1 pil kaca bening yang geser licin.</p>
+    </div>
+  </main>
+
+  <!-- VIEW 7 - CHAT ROOM -->
+  <div id="view-room" class="view view-room hidden">
+    <div class="room-header">
+      <button id="btnBackChat" class="icon-circle" title="Kembali"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="room-user">
+        <div class="avatar" id="chatAvatar">A</div>
+        <div><b id="chatTitle">Anonim</b><span id="chatSub">Online</span></div>
+      </div>
+      <button id="btnVoiceCall" class="icon-circle" title="Voice Call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+      <button id="btnVideoCall" class="icon-circle" title="Video Call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+      <button id="btnDeleteChat" class="icon-circle danger-bg" title="Hapus Chat"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+    </div>
+    <div id="msgBox" class="msg-box"></div>
+    <input type="file" id="inputChatMedia" accept="image/*,video/*" class="hidden">
+    <div id="emojiPanel" class="emoji-panel hidden">
+      <div class="emoji-head"><b>Emoji - Buat Pesan Aja</b><button id="btnCloseEmoji" class="icon-circle small"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="emoji-tabs"><button class="emoji-tab active" data-emoji-tab="wajah">Wajah</button><button class="emoji-tab" data-emoji-tab="hati">Hati</button><button class="emoji-tab" data-emoji-tab="tangan">Tangan</button><button class="emoji-tab" data-emoji-tab="hewan">Hewan</button></div>
+      <div id="emojiGrid" class="emoji-grid"></div>
+    </div>
+    <div id="stickerPanel" class="sticker-panel hidden">
+      <div class="sticker-head"><b>Stiker</b><button id="btnCloseSticker" class="icon-circle small"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div id="stickerGrid" class="sticker-grid"></div>
+    </div>
+    <div id="voicePanel" class="voice-panel hidden">
+      <div class="voice-dot"></div>
+      <span id="voiceTimer">00:00</span>
+      <span class="muted">Merekam voice...</span>
+      <button id="btnStopVoice" class="btn-white-small">Berhenti</button>
+    </div>
+    <div class="sendbar">
+      <button id="btnAttach" class="icon-circle small" title="Lampirkan"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+      <button id="btnEmoji" class="icon-circle small" title="Emoji"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button>
+      <button id="btnSticker" class="icon-circle small" title="Stiker"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button>
+      <input id="msgInput" placeholder="Ketik pesan anonim..." autocomplete="off">
+      <button id="btnVoice" class="icon-circle small" title="Voice Note"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
+      <button id="btnSend" class="btn-send" title="Kirim"><svg viewBox="0 0 24 24" width="20" height="20" fill="black"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div id="page-admin" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><b>Admin Panel - shirow_on</b><button id="btnCloseAdmin" class="icon-circle small"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <p id="adminStat" class="muted">Total user: -</p>
+      <p id="adminStatsBox" class="muted">-</p>
+      <div id="adminList"></div>
+      <div class="card-sm"><b>Pengaturan Admin</b><p class="muted">Blokir atau hapus user dari sini. User yang diblokir tidak bisa login lagi.</p></div>
+    </div>
+  </div>
+
+  <!-- CALL MODAL -->
+  <div id="callModal" class="modal hidden">
+    <div class="modal-card" style="text-align:center">
+      <div class="avatar huge" id="callAvatar">A</div>
+      <div class="call-video-wrap" id="callVideoWrap">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="call-video-me"><video id="localVideo" autoplay muted playsinline></video></div>
+      </div>
+      <p id="callStatusReal" class="call-status-real">Belum tersambung</p>
+      <h3 id="callName" style="margin-top:10px">Anonim</h3>
+      <p id="callStatus" class="muted">Memanggil...</p>
+      <p id="callTimer" class="muted">00:00</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+        <button id="btnMuteCall" class="icon-circle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
+        <button id="btnEndCall" class="btn-white-big" style="background:#ff3b30;color:white;margin:0;width:auto;padding:12px 22px">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCK -->
+  <nav class="dock liquid dock-magnify" id="dockNav">
+    <div class="dock-pill" id="dockPill"></div>
+    <button class="dock-item active" data-nav="chat">
+      <span class="dock-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+      <span class="dock-label">Chat</span>
+    </button>
+    <button class="dock-item" data-nav="discover">
+      <span class="dock-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/><path d="M8 12l2.5 2.5M14.5 9.5L12 12"/></svg></span>
+      <span class="dock-label">Temukan</span>
+    </button>
+    <button class="dock-item" data-nav="contacts">
+      <span class="dock-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M15 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <span class="dock-label">Kontak</span>
+    </button>
+    <button class="dock-item" data-nav="settings">
+      <span class="dock-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span class="dock-label">Setting</span>
+    </button>
+    <button class="dock-item" data-nav="profile">
+      <span class="dock-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span class="dock-label">Profil</span>
+    </button>
+  </nav>
+
+  <div style="display:none">
+    <button id="btnNewChat">New</button>
+    <button id="btnProfileTop">ProfileTop</button>
+    <span id="profileName"></span><span id="profileName2"></span><span id="profileRole2"></span><span id="profileId2"></span>
+    <button id="btnSaveProfile2">Save2</button>
+    <span id="profileRole"></span>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
