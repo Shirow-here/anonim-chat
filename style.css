@@ -294,3 +294,54 @@ body[data-theme="light"] .dock-item.active{color:#000000!important}
   .dock-pill{width:52px}
   .profile-video-wrap video{height:270px}
 }
+/* ===== SHIROW - CALL UI + DYNAMIC ISLAND KACA ===== */
+.call-island{
+  position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;
+  transform:translateX(-50%) scale(.82);transform-origin:top center;
+  width:min(360px,calc(100% - 24px));min-height:56px;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 10px;border-radius:999px;
+  background:rgba(20,20,24,.42);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  color:#fff;z-index:9999;
+  opacity:0;pointer-events:none;
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1), opacity .25s ease, width .35s ease, border-radius .35s ease;
+}
+.call-island:not(.hidden){opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1);}
+.call-island-photo,.call-island .avatar.small{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.35);}
+.call-island-info{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2;}
+.call-island-info b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.call-island-info span{font-size:11px;color:#d8d8de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.island-btn{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer;flex-shrink:0;transition:transform .15s ease;}
+.island-btn:active{transform:scale(.88);}
+.island-btn.accept{background:#22c55e;box-shadow:0 4px 14px rgba(34,197,94,.45);}
+.island-btn.reject{background:#ff3b30;box-shadow:0 4px 14px rgba(255,59,48,.45);}
+
+/* Call Screen - warna SHIROW #08080a */
+.call-modal{padding:0;background:#08080a;}
+.call-screen{width:100%;height:100%;min-height:100dvh;background:#08080a;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.call-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:blur(2px);}
+.call-top{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 16px 0;position:relative;z-index:2;}
+.call-top-info{display:flex;flex-direction:column;gap:2px;}
+.call-top-info span{font-size:12px;color:#b9b9c2;}
+.call-top-info b{font-size:17px;}
+.call-top-btn{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;backdrop-filter:blur(10px);}
+.call-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;z-index:2;}
+.call-big-avatar{width:104px!important;height:104px!important;font-size:42px!important;border:2px solid rgba(255,255,255,.25);}
+.call-status-real{font-size:13px;color:#fff;}
+.call-timer{font-size:13px;color:#b9b9c2;margin:0;}
+.call-video-wrap{display:none;position:absolute;inset:0;}
+.call-video-wrap.show{display:block;}
+.call-video-wrap video{width:100%;height:100%;object-fit:cover;}
+.call-video-me{position:absolute;right:16px;top:calc(70px + env(safe-area-inset-top));width:104px;height:150px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.35);background:#000;}
+.call-video-me video{width:100%;height:100%;object-fit:cover;}
+.call-controls{position:relative;z-index:2;padding:0 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;}
+.call-controls-row{display:flex;justify-content:space-evenly;align-items:flex-start;}
+.call-ctrl{width:64px;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.call-ctrl svg{width:56px;height:56px;padding:16px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);}
+.call-ctrl span{font-size:11px;color:#e6e6ea;}
+.call-ctrl.active svg{background:#fff;color:#000;}
+.call-ctrl.end svg{background:#ff3b30;border-color:#ff3b30;padding:15px;}
+.avatar-photo{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;}
