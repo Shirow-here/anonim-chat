@@ -26,8 +26,6 @@
 </div>
 <div id="bg-glow"></div>
 <div class="phone">
-
-  <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand-block">
@@ -49,8 +47,6 @@
       <input id="searchChat" placeholder="Cari chat, pesan, pengguna" autocomplete="off">
     </div>
   </header>
-
-  <!-- VIEW 1 - CHAT -->
   <main id="view-chat" class="view active">
     <div class="filter-row" id="filterRow">
       <button class="chip active" data-filter="all">Semua</button>
@@ -72,8 +68,6 @@
       <p class="muted">1. Buka menu Temukan di dock bawah.<br>2. Pilih Mode Cari, pencet Mulai Mencari Orang.<br>3. Tunggu sampai ketemu orang beneran yang juga lagi online.<br>4. Pencet Chat Sekarang, langsung ngobrol.<br>5. Dock bawah bisa di-tap atau di-drag, pil kaca bening-nya akan geser licin.</p>
     </div>
   </main>
-
-  <!-- VIEW 2 - TEMUKAN -->
   <main id="view-discover" class="view">
     <h2 class="page-title-big">Temukan</h2>
     <div class="card-discover">
@@ -126,8 +120,6 @@
       <p class="muted">Karena ini chat orang beneran, bukan bot. Kalau kamu sendirian yang online, server akan taruh kamu di Ruang Tunggu sampai ada orang lain yang pencet Cari juga. Begitu ada 2 orang, langsung dicocokin.</p>
     </div>
   </main>
-
-  <!-- VIEW 3 - KONTAK -->
   <main id="view-contacts" class="view">
     <h2 class="page-title-big">Kontak</h2>
     <div class="card-sm">
@@ -147,8 +139,6 @@
       <p>Tambah teman anonim kamu di atas, lalu pencet namanya buat chat.</p>
     </div>
   </main>
-
-  <!-- VIEW 4 - PROFIL -->
   <main id="view-profile" class="view">
     <div class="profile-video-wrap">
       <video id="profileVideo" autoplay muted loop playsinline preload="metadata" src="bg.mp4"></video>
@@ -208,8 +198,6 @@
       <p class="muted">Video ini pakai file <b>bg.mp4</b> yang sudah kamu siapin. Pastikan file <b>bg.mp4</b> ada di folder yang sama dengan index.html, di samping style.css dan app.js. Kalau belum ada, video akan hitam, tapi profil tetap jalan.</p>
     </div>
   </main>
-
-  <!-- VIEW 5 - AUTH -->
   <main id="view-auth" class="view">
     <button id="btnBackAuth" class="btn-ghost" style="padding:9px 14px;margin-bottom:14px">Kembali</button>
     <h2 class="page-title-big" id="authTitle">Login</h2>
@@ -236,8 +224,6 @@
       <p class="muted" style="text-align:center;margin-top:12px">Udah punya akun? <button id="btnSwitchToLogin" class="link-inline">Login disini</button></p>
     </div>
   </main>
-
-  <!-- VIEW 6 - SETTING -->
   <main id="view-settings" class="view">
     <h2 class="page-title-big">Setting</h2>
     <div class="card-sm">
@@ -261,8 +247,6 @@
       <p class="muted">SHIROW v9.0 - Bicara bebas. Tetap anonim.<br>Admin: shirow_on<br>Chat sama orang beneran, bukan bot. Semua ikon pakai SVG. Emoji cuma buat pesan. Dock 1 pil kaca bening yang geser licin.</p>
     </div>
   </main>
-
-  <!-- VIEW 7 - CHAT ROOM -->
   <div id="view-room" class="view view-room hidden">
     <div class="room-header">
       <button id="btnBackChat" class="icon-circle" title="Kembali"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -301,8 +285,6 @@
       <button id="btnSend" class="btn-send" title="Kirim"><svg viewBox="0 0 24 24" width="20" height="20" fill="black"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
     </div>
   </div>
-
-  <!-- ADMIN MODAL -->
   <div id="page-admin" class="modal hidden">
     <div class="modal-card">
       <div class="modal-head"><b>Admin Panel - shirow_on</b><button id="btnCloseAdmin" class="icon-circle small"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -312,8 +294,6 @@
       <div class="card-sm"><b>Pengaturan Admin</b><p class="muted">Blokir atau hapus user dari sini. User yang diblokir tidak bisa login lagi.</p></div>
     </div>
   </div>
-
-  <!-- CALL MODAL - WA STYLE, WARNA SHIROW -->
   <div id="callModal" class="modal call-modal hidden">
     <div class="call-screen">
       <img id="callPhoto" class="call-photo hidden" src="" alt="">
@@ -368,8 +348,6 @@
       </div>
     </div>
   </div>
-
-  <!-- DOCK -->
   <nav class="dock liquid dock-magnify" id="dockNav">
     <div class="dock-pill" id="dockPill"></div>
     <button class="dock-item active" data-nav="chat">
@@ -393,7 +371,6 @@
       <span class="dock-label">Profil</span>
     </button>
   </nav>
-
   <div style="display:none">
     <button id="btnNewChat">New</button>
     <button id="btnProfileTop">ProfileTop</button>
@@ -404,4 +381,4 @@
 </div>
 <script src="app.js"></script>
 </body>
-</html>
+  </html>
