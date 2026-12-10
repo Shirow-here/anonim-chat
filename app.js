@@ -89,12 +89,10 @@ function sendMyProfileTo(name) {
   const photo = myPhoto(); if (!photo || !name) return;
   api('/api/chat/send', { method: 'POST', body: JSON.stringify({ from: ME.username, to: name, text: '__PROFILE__' + photo }) });
 }
-// DOCK - SAMA PERSIS V8.3, TIDAK DIUBAH
 function pillSetX(x, instant) {
   const pill = $('#dockPill'); if (!pill) return;
   PILL_TARGET = x; PILL_X = x;
-  if (instant) pill.classList.add('dragging');
-  else pill.classList.remove('dragging');
+  if (instant) pill.classList.add('dragging'); else pill.classList.remove('dragging');
   pill.style.transform = 'translateX(' + x + 'px)';
 }
 function pillToIndex(idx, instant) {
@@ -398,7 +396,6 @@ function startChatWith(name, interest) {
   if (found === -1) { CHATS.unshift({ name: name, last: '', unread: 0, type: 'anonim', msgs: [] }); found = 0; saveChats(); }
   openChat(found);
 }
-// V9.1 - EMOJI + FOTO VIDEO KOMPRES + VOICE + CALL + DYNAMIC ISLAND
 let MEDIA_RECORDER = null; let MEDIA_CHUNKS = [];
 let LOCAL_STREAM = null; let PEER = null; let CALL_WITH = null; let CALL_IS_VIDEO = false;
 const EMOJI_SETS = {
@@ -470,7 +467,6 @@ function stopVoiceReal() {
   const panel = $('#voicePanel'); if (panel) panel.classList.add('hidden');
   if (MEDIA_RECORDER && MEDIA_RECORDER.state !== 'inactive') MEDIA_RECORDER.stop(); else VOICE_SEC = 0;
 }
-// CALL + DYNAMIC ISLAND
 function showCallIsland(from, isVideo) {
   const island = $('#callIsland'); if (!island) return;
   const nameEl = $('#callIslandName'); if (nameEl) nameEl.textContent = from;
