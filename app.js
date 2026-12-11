@@ -1,4 +1,4 @@
-// SHIROW v9.1 - app.js - FULL - TINGGAL COPY PASTE
+// SHIROW v9.2 - app.js - FULL - TINGGAL COPY PASTE
 // Call WA-style + Dynamic Island + Video nyambung + Foto profil keliatan temen + Anti spam sinyal
 // Dock V8.3 tetap, tidak diubah. Semua ikon tetap SVG.
 const $ = (s) => document.querySelector(s);
